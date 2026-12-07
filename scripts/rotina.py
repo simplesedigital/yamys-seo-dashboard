@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Rotina diaria Yamys: le os ultimos 3 dias (ate ontem, horario de Brasilia) no GA4, Vnda, Google Ads e Meta
-# e grava na planilha YAMYS - Dados. Imprime so "OK" ou uma linha "ERRO: ...". Uso: python3 rotina.py [--teste]
+# e grava na planilha YAMYS - Dados. Imprime so "OK" ou uma linha "ERRO: ...". Uso: python3 rotina.py [--dry-run]
 import os,sys,json,base64,time,subprocess,tempfile,urllib.request,urllib.parse,collections
 from datetime import date,datetime,timedelta,timezone
 SHEET='1R3fIJHCbtNn1D9gwLFinl4G587MG5l1TsFRyKisQdRw'; GA4='482634584'; MCC='4167830880'; CID='7887681642'; ACT='act_996215044436751'
@@ -8,7 +8,7 @@ MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']
 ROTULOS={6:'Sessões (GA4)',8:'Pedidos (VNDA)',10:'Faturamento (VNDA)',14:'Direto',15:'Orgânico',16:'E-Mail',17:'Referral/Social',
  24:'Direto',25:'Orgânico',26:'E-Mail',27:'Referral/Social',44:'Sessoes',46:'Cliques',48:'Investimento',49:'Receita Painel',
  50:'Receita GA4',56:'Sessoes',58:'Cliques',60:'Investimento',61:'Receita Painel',62:'Receita GA4'}
-TESTE='--teste' in sys.argv
+TESTE='--teste' in sys.argv or '--dry-run' in sys.argv
 def erro(m): print('ERRO: '+' '.join(str(m).split())[:300]); sys.exit(1)
 def req(url,data=None,h=None,method=None,tries=3):
   for i in range(tries):
